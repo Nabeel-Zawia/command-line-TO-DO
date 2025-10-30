@@ -19,9 +19,54 @@ const saveTasks = (tasks) => {
 
 const addTask = (task)=>{
     const tasks = loadTasks()
-    tasks.puh(tasks)
+    tasks.push({task})
     saveTasks(tasks)
     console.log("Task added", task)
+}
+
+const listTasks = ()=>{
+    try {
+        const tasks = loadTasks()
+        if(tasks.length === 0){
+            console.log("No tasks yet! Add one with 'add <task>'")
+        }
+        else{
+        tasks.forEach((task,index) => {
+            console.log(`${index + 1}.📃 ${task.task}`)
+        });
+        }
+    } catch (error) {
+        return `something went wrong ${error}`
+    }
+}
+
+const removeTask= (taskNum)=>{
+    try {
+        const tasks = loadTasks()
+        if(tasks.length === 0){
+            console.log("There is no tasks to remove")
+        }
+        else{
+
+       if(taskNum < 1 || taskNum > tasks.length){
+        console.log("Invalid task number!")
+        return
+        }
+
+        const filteredTask = tasks.filter((task,index)=>{
+            if(taskNum === index+1){
+                return false
+            }
+            else{
+                return true
+            }
+        })
+        console.log(`Task Removed: 🗑️ ${tasks[taskNum-1].task}`)
+        saveTasks(filteredTask)
+         }
+    } catch (error) {
+        return `something went wrong ${error}`
+    }
 }
 
 const command = process.argv[2]
