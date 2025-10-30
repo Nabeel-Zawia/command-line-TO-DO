@@ -1,4 +1,5 @@
 const fs = require('fs')
+const { json } = require('stream/consumers')
 const filePath = "./tasks.json"
 
 const loadTasks = ()=>{
@@ -11,8 +12,16 @@ const loadTasks = ()=>{
     }
 }
 
-const addTask = (task)=>{
+const saveTasks = (tasks) => {
+    const dataJSON = JSON.stringify(tasks)
+    fs.writeFileSync(filePath, dataJSON)
+}
 
+const addTask = (task)=>{
+    const tasks = loadTasks()
+    tasks.puh(tasks)
+    saveTasks(tasks)
+    console.log("Task added", task)
 }
 
 const command = process.argv[2]
